@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/hercules_project_manifest.schema.json",
+  "title": "Hercules Project Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "project_base", "input_feature", "test_data_path", "output_path", "proofs_path", "logs_path", "manifests_path"],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "project_base": {
+      "type": "string"
+    },
+    "input_feature": {
+      "type": "string"
+    },
+    "test_data_path": {
+      "type": "string"
+    },
+    "output_path": {
+      "type": "string"
+    },
+    "proofs_path": {
+      "type": "string"
+    },
+    "logs_path": {
+      "type": "string"
+    },
+    "manifests_path": {
+      "type": "string"
+    },
+    "feature_hash": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
+

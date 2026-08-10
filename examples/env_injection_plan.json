@@ -1,0 +1,27 @@
+{
+  "run_id": "RUN-20260609-0001",
+  "safe_env": {
+    "AUTO_MODE": "1",
+    "TELEMETRY_ENABLED": "0",
+    "HEADLESS": "true",
+    "RECORD_VIDEO": "true",
+    "TAKE_SCREENSHOTS": "true",
+    "CAPTURE_NETWORK": "true",
+    "RUN_DEVICE": "desktop",
+    "SAVE_CHAT_LOGS_TO_FILE": "true",
+    "LOG_MESSAGES_FORMAT": "json",
+    "LLM_MODEL_NAME": "gpt-4o",
+    "LLM_MODEL_API_TYPE": "openai"
+  },
+  "secret_env": [
+    {
+      "name": "LLM_MODEL_API_KEY",
+      "source": "secret_ref:llm/openai/default",
+      "injected": true,
+      "redacted": true
+    }
+  ],
+  "missing_required": [],
+  "ready": true
+}
+

@@ -1,0 +1,17 @@
+{
+  "evaluation_id": "RISK-RS-RUN-20260609-0002-001",
+  "resource_id": "RS-RUN-20260609-0002-001",
+  "resource_type": "repair_suggestion",
+  "decision": "require_approval",
+  "risk_flags": [
+    "modifies_executable_bdd",
+    "ai_generated_repair"
+  ],
+  "reasons": [
+    "The repair suggestion changes executable BDD steps.",
+    "AI-generated changes require a human reviewer before promotion."
+  ],
+  "required_approval_roles": [
+    "reviewer"
+  ]
+}

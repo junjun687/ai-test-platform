@@ -1,0 +1,13 @@
+{
+  "run_id": "RUN-20260609-0001",
+  "project_base": "runs/RUN-20260609-0001",
+  "input_feature": "runs/RUN-20260609-0001/input/test.feature",
+  "test_data_path": "runs/RUN-20260609-0001/test_data",
+  "output_path": "runs/RUN-20260609-0001/output",
+  "proofs_path": "runs/RUN-20260609-0001/proofs",
+  "logs_path": "runs/RUN-20260609-0001/log_files",
+  "manifests_path": "runs/RUN-20260609-0001/manifests",
+  "feature_hash": "sha256:example-feature-hash",
+  "created_at": "2026-06-09T10:00:00+08:00"
+}
+

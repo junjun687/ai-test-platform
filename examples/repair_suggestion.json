@@ -1,0 +1,18 @@
+{
+  "suggestion_id": "RS-RUN-20260609-0002-001",
+  "run_id": "RUN-20260609-0002",
+  "case_id": "TC-LOGIN-001",
+  "type": "bdd_update",
+  "summary": "将登录按钮步骤改写为可接受 登录 或 立即登录 的明确按钮识别描述。",
+  "proposed_changes": [
+    {
+      "target": "BDD step",
+      "change": "Replace: And the user clicks the \"登录\" button. With: And the user clicks the login button labeled \"登录\" or \"立即登录\".",
+      "reason": "Evidence indicates the visible button label changed, causing the executor to miss the intended control."
+    }
+  ],
+  "risk": "low",
+  "requires_review": true,
+  "dry_run_allowed": true
+}
+

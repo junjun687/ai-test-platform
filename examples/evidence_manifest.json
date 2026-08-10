@@ -1,0 +1,29 @@
+{
+  "manifest_id": "EM-RUN-20260609-0001",
+  "run_id": "RUN-20260609-0001",
+  "evidence": [
+    {
+      "evidence_id": "EV-RUN-20260609-0001-001",
+      "case_id": "TC-LOGIN-001",
+      "step": "Then the page URL should contain \"/home\"",
+      "type": "screenshot",
+      "path": "runs/RUN-20260609-0001/proofs/login/run_20260609_100000/screenshots/final.png",
+      "created_at": "2026-06-09T10:03:10+08:00",
+      "hash": "sha256:example-screenshot-hash",
+      "retention_policy": "90d",
+      "redaction_status": "pending"
+    },
+    {
+      "evidence_id": "EV-RUN-20260609-0001-002",
+      "case_id": "TC-LOGIN-001",
+      "step": "And the page should display the current user's display name",
+      "type": "network_log",
+      "path": "runs/RUN-20260609-0001/proofs/login/run_20260609_100000/network_logs.json",
+      "created_at": "2026-06-09T10:03:15+08:00",
+      "hash": "sha256:example-network-hash",
+      "retention_policy": "90d",
+      "redaction_status": "pending"
+    }
+  ]
+}
+

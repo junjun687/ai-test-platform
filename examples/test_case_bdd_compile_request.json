@@ -1,0 +1,11 @@
+{
+  "request_id": "BDD-REQ-TC-LOGIN-001-v1",
+  "version": 1,
+  "env_id": "web_test_env",
+  "data_bundle_ids": [
+    "normal_user_account"
+  ],
+  "language": "en",
+  "include_traceability_tags": true,
+  "strict_assertions": true
+}

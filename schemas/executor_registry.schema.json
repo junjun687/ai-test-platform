@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/executor_registry.schema.json",
+  "title": "Executor Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_id", "executors"],
+  "properties": {
+    "registry_id": {"type": "string"},
+    "executors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["executor", "status", "supported_types"],
+        "properties": {
+          "executor": {"type": "string", "enum": ["hercules", "playwright_agent", "appium", "api_direct", "unit_runner", "manual"]},
+          "status": {"type": "string", "enum": ["enabled", "disabled", "pilot"]},
+          "supported_types": {"type": "array", "items": {"type": "string"}},
+          "owner": {"type": "string"},
+          "config_ref": {"type": "string"}
+        }
+      }
+    }
+  }
+}

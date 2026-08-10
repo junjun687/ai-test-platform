@@ -1,0 +1,128 @@
+{
+  "profiles": {
+    "hercules": {
+      "executors": [
+        "hercules"
+      ],
+      "required_artifacts": [
+        "junit_xml",
+        "html_report",
+        "agent_log",
+        "evidence_manifest"
+      ],
+      "required_non_empty_artifacts": [
+        "junit_xml",
+        "html_report",
+        "evidence_manifest"
+      ],
+      "checklist_notes": [
+        "需要保留 JUnit、HTML 报告和执行日志。",
+        "若启用网络抓取，证据清单应能回指到截图或视频。"
+      ],
+      "requires_approval_gate": true
+    },
+    "playwright_agent": {
+      "executors": [
+        "playwright_agent"
+      ],
+      "required_artifacts": [
+        "junit_xml",
+        "agent_log",
+        "planner_log",
+        "trace",
+        "evidence_manifest"
+      ],
+      "required_non_empty_artifacts": [
+        "junit_xml",
+        "agent_log",
+        "planner_log",
+        "trace",
+        "evidence_manifest"
+      ],
+      "checklist_notes": [
+        "Playwright Agent 执行必须保留 JUnit、CLI 日志、MCP 配置、结构化结果和证据清单。",
+        "accessibility snapshot 是页面证据输入，写操作仍需遵守环境风险策略与审批。"
+      ],
+      "requires_approval_gate": true
+    },
+    "api_direct": {
+      "executors": [
+        "api_direct"
+      ],
+      "required_artifacts": [
+        "junit_xml",
+        "network_log",
+        "evidence_manifest"
+      ],
+      "required_non_empty_artifacts": [
+        "junit_xml",
+        "network_log",
+        "evidence_manifest"
+      ],
+      "checklist_notes": [
+        "API 直连执行至少要保留 JUnit、网络日志和证据清单。",
+        "响应断言应能从网络日志或 JUnit 结果中复核。"
+      ],
+      "requires_approval_gate": true
+    },
+    "unit_runner": {
+      "executors": [
+        "unit_runner"
+      ],
+      "required_artifacts": [
+        "junit_xml",
+        "agent_log",
+        "evidence_manifest"
+      ],
+      "required_non_empty_artifacts": [
+        "junit_xml",
+        "evidence_manifest"
+      ],
+      "checklist_notes": [
+        "单测/集成执行应保留 JUnit 和执行日志。",
+        "失败时要能从证据清单回到原始输出。"
+      ],
+      "requires_approval_gate": true
+    },
+    "appium": {
+      "executors": [
+        "appium"
+      ],
+      "required_artifacts": [
+        "junit_xml",
+        "appium_request",
+        "appium_result",
+        "agent_log",
+        "screenshot",
+        "video",
+        "evidence_manifest"
+      ],
+      "required_non_empty_artifacts": [
+        "junit_xml",
+        "appium_request",
+        "appium_result",
+        "agent_log",
+        "screenshot",
+        "video",
+        "evidence_manifest"
+      ],
+      "checklist_notes": [
+        "Appium 执行必须保留请求、结果、设备日志、截图、视频和 JUnit。",
+        "模拟模式不得声明真实设备执行通过，但证据结构必须满足移动端治理闭环。"
+      ],
+      "requires_approval_gate": true
+    },
+    "manual": {
+      "executors": [
+        "manual"
+      ],
+      "required_artifacts": [],
+      "required_non_empty_artifacts": [],
+      "checklist_notes": [
+        "人工执行不强制要求自动化产物。",
+        "结果需要人工复核或补充证据时再进入回写闭环。"
+      ],
+      "requires_approval_gate": true
+    }
+  }
+}

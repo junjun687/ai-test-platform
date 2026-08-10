@@ -1,0 +1,18 @@
+{
+  "integration_id": "CI-SMOKE-001",
+  "provider": "github_actions",
+  "trigger": "pull_request",
+  "suite_id": "SUITE-SMOKE-WEB-MOBILE-001",
+  "repository_id": "REPO-WEB-GITHUB-001",
+  "status_context": "ai-test-platform/gate",
+  "gates": {
+    "block_on_failure": true,
+    "require_approval_for_high_risk": true
+  },
+  "reporting": {
+    "status_check": true,
+    "junit_artifact": true,
+    "html_report": true,
+    "evidence_manifest": true
+  }
+}

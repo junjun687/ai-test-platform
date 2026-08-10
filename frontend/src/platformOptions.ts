@@ -1,0 +1,16 @@
+export const appTypes = ["web", "api", "mobile_web", "mobile_native", "service", "database"] as const;
+export const executors = ["hercules", "playwright_agent", "appium", "api_direct", "unit_runner", "manual"] as const;
+export const caseTypes = ["ui", "api", "mobile_web", "mobile_native", "unit", "integration", "performance", "security", "sql"] as const;
+export const deriveChannels = ["ui", "api", "mobile_web", "mobile_native", "unit", "integration", "performance", "security", "sql"] as const;
+export const statuses = ["queued", "running", "cancel_requested", "passed", "failed", "error", "skipped", "blocked", "cancelled"] as const;
+export const requirementSourceTypes = ["prd", "requirement_doc", "user_story", "api_doc", "prototype", "other"] as const;
+export const jobTypes = ["execution_run_execute"] as const;
+export const approvalStatuses = ["requested", "approved", "rejected", "expired", "cancelled"] as const;
+export const riskDecisions = ["allow", "require_approval", "block"] as const;
+export const codeRepositoryProviders = ["local", "github", "gitlab"] as const;
+export const codeRepositoryStatuses = ["active", "disabled", "archived"] as const;
+export const ciProviders = ["github_actions", "gitlab_ci", "jenkins", "manual"] as const;
+export const ciTriggers = ["pull_request", "merge_main", "nightly", "release_candidate", "manual_dispatch"] as const;
+export const alertStatuses = ["open", "acknowledged", "resolved"] as const;
+export const alertSeverities = ["info", "warning", "error", "critical"] as const;
+export const auditOutcomes = ["success", "denied", "failed"] as const;

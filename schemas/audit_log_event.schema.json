@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/audit_log_event.schema.json",
+  "title": "Audit Log Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "trace_id", "actor", "action", "resource_type", "resource_id", "created_at", "outcome"],
+  "properties": {
+    "event_id": {"type": "string"},
+    "trace_id": {"type": "string"},
+    "actor": {"type": "string"},
+    "action": {"type": "string"},
+    "resource_type": {"type": "string"},
+    "resource_id": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "outcome": {"type": "string", "enum": ["success", "denied", "failed"]},
+    "details": {"type": "object", "additionalProperties": true},
+    "redacted": {"type": "boolean", "default": true}
+  }
+}
+

@@ -1,0 +1,6 @@
+{
+  "max_cases": 20,
+  "language": "zh-CN",
+  "llm_model": "deepseek-v4-flash",
+  "regenerate_existing": false
+}

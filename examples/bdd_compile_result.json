@@ -1,0 +1,11 @@
+{
+  "request_id": "BDD-REQ-TC-LOGIN-001-v1",
+  "case_id": "TC-LOGIN-001",
+  "version": 1,
+  "status": "compiled",
+  "feature_file_name": "TC-LOGIN-001.feature",
+  "feature_text": "@case_id=TC-LOGIN-001\n@requirement_id=REQ-LOGIN-001\n@test_point_id=TP-LOGIN-001\n@priority=P1\n@type=ui\n@executor=hercules\n@env=web_test_env\n@risk=low\n@approval=auto\nFeature: 用户登录\n\n  Scenario: 已注册用户使用正确账号密码登录成功\n    Given the user is on \"https://test.example.com/login\"\n    And test data \"normal_user_account\" is available\n    When the user enters the account phone number into the phone field\n    And the user enters the account password into the password field\n    And the user clicks the \"登录\" button\n    Then the page URL should contain \"/home\"\n    And the page should display the current user's display name\n",
+  "warnings": [],
+  "blockers": []
+}
+

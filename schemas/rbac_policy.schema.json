@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/rbac_policy.schema.json",
+  "title": "RBAC Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["policy_id", "roles", "bindings"],
+  "properties": {
+    "policy_id": {"type": "string"},
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "permissions"],
+        "properties": {
+          "role": {"type": "string"},
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["action", "resource"],
+              "properties": {
+                "action": {"type": "string"},
+                "resource": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["actor", "roles"],
+        "properties": {
+          "actor": {"type": "string"},
+          "roles": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}
+

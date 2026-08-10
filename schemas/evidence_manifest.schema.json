@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/evidence_manifest.schema.json",
+  "title": "Evidence Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_id", "run_id", "evidence"],
+  "properties": {
+    "manifest_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidence_id", "case_id", "type", "path", "created_at"],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "case_id": {
+            "type": "string"
+          },
+          "step": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["junit_xml", "html_report", "screenshot", "video", "network_log", "agent_log", "planner_log", "api_response", "db_query", "trace", "appium_request", "appium_result"]
+          },
+          "path": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "hash": {
+            "type": "string"
+          },
+          "retention_policy": {
+            "type": "string",
+            "default": "90d"
+          },
+          "redaction_status": {
+            "type": "string",
+            "enum": ["not_required", "pending", "redacted"],
+            "default": "pending"
+          }
+        }
+      }
+    }
+  }
+}

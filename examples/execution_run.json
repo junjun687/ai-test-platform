@@ -1,0 +1,84 @@
+{
+  "run_id": "RUN-20260609-0001",
+  "suite_id": "SUITE-SMOKE-001",
+  "case_id": "TC-LOGIN-001",
+  "case_version": 1,
+  "feature_file_hash": "sha256:example-feature-hash",
+  "executor": "hercules",
+  "env_id": "web_test_env",
+  "data_bundle_ids": [
+    "normal_user_account"
+  ],
+  "status": "passed",
+  "failure_count": 0,
+  "started_at": "2026-06-09T10:00:00+08:00",
+  "finished_at": "2026-06-09T10:03:20+08:00",
+  "harness": {
+    "workspace": {
+      "root": "runs/RUN-20260609-0001/harness",
+      "plan_file": "runs/RUN-20260609-0001/harness/plan.md",
+      "state_file": "runs/RUN-20260609-0001/harness/state.json",
+      "verify_dir": "runs/RUN-20260609-0001/harness/verify",
+      "verify_checklist_file": "runs/RUN-20260609-0001/harness/verify/checklist.md",
+      "verify_result_file": "runs/RUN-20260609-0001/harness/verify/result.json",
+      "logs_dir": "runs/RUN-20260609-0001/harness/logs",
+      "trace_file": "runs/RUN-20260609-0001/harness/logs/trace.jsonl"
+    },
+    "plan": {
+      "goal": "Execute TC-LOGIN-001 on web_test_env",
+      "route_decision": "routed",
+      "approval_required": false
+    },
+    "state": {
+      "task_status": "completed",
+      "execution_status": "passed",
+      "current_step_id": "4",
+      "approval_required": false,
+      "route_decision": "routed"
+    },
+    "verify": {
+      "checklist": [
+        {
+          "id": "execution_status",
+          "name": "Execution status recorded",
+          "required": true,
+          "status": "passed"
+        }
+      ],
+      "result": {
+        "status": "passed",
+        "summary": "Run finished with status passed."
+      }
+    },
+    "trace": {
+      "event_count": 2,
+      "last_event_type": "verification_passed",
+      "last_event_at": "2026-06-09T10:03:20+08:00",
+      "last_actor": "worker:pytest-worker",
+      "last_step_id": "4",
+      "path": "runs/RUN-20260609-0001/harness/logs/trace.jsonl"
+    }
+  },
+  "artifacts": {
+    "junit_xml": "runs/RUN-20260609-0001/output/run_20260609_100000/test.feature_result.xml",
+    "html_report": "runs/RUN-20260609-0001/output/run_20260609_100000/test.feature_result.html",
+    "proofs_root": "runs/RUN-20260609-0001/proofs",
+    "logs_root": "runs/RUN-20260609-0001/log_files",
+    "screenshots": [
+      "runs/RUN-20260609-0001/proofs/login/run_20260609_100000/screenshots/final.png"
+    ],
+    "videos": [
+      "runs/RUN-20260609-0001/proofs/login/run_20260609_100000/videos/video.webm"
+    ],
+    "network_logs": [
+      "runs/RUN-20260609-0001/proofs/login/run_20260609_100000/network_logs.json"
+    ],
+    "agent_logs": [
+      "runs/RUN-20260609-0001/log_files/login/run_20260609_100000/agent_inner_thoughts.json"
+    ]
+  },
+  "metrics": {
+    "duration_seconds": 200,
+    "model": "gpt-4o"
+  }
+}

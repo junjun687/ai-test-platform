@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/env_profile.schema.json",
+  "title": "Environment Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["env_id", "name", "base_url", "app_type", "executor", "risk_policy"],
+  "properties": {
+    "env_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "base_url": {
+      "type": "string"
+    },
+    "app_type": {
+      "type": "string",
+      "enum": ["web", "api", "mobile_web", "mobile_native", "service", "database"]
+    },
+    "executor": {
+      "type": "string",
+      "enum": ["hercules", "playwright_agent", "appium", "api_direct", "unit_runner", "manual"]
+    },
+    "browser": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["chromium", "firefox", "webkit"]
+        },
+        "headless": {
+          "type": "boolean",
+          "default": true
+        },
+        "resolution": {
+          "type": "string",
+          "pattern": "^[0-9]+,[0-9]+$"
+        },
+        "device": {
+          "type": "string",
+          "default": "desktop"
+        },
+        "cdp_endpoint_secret_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "screenshots": {
+          "type": "boolean",
+          "default": true
+        },
+        "video": {
+          "type": "boolean",
+          "default": true
+        },
+        "network": {
+          "type": "boolean",
+          "default": true
+        },
+        "playwright_trace": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "secrets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^secret_ref:"
+      }
+    },
+    "health_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "target"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["http", "api", "db", "custom"]
+          },
+          "target": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "object"
+          }
+        }
+      },
+      "default": []
+    },
+    "risk_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allow_write", "allow_delete", "allow_payment", "allow_production"],
+      "properties": {
+        "allow_write": {
+          "type": "boolean"
+        },
+        "allow_delete": {
+          "type": "boolean"
+        },
+        "allow_payment": {
+          "type": "boolean"
+        },
+        "allow_production": {
+          "type": "boolean"
+        },
+        "requires_approval_for_security_scan": {
+          "type": "boolean",
+          "default": true
+        },
+        "sandbox_tenant_id": {
+          "type": "string",
+          "enum": ["restricted_agent", "data_agent", "api_agent", "executor_agent"],
+          "default": "restricted_agent"
+        }
+      }
+    }
+  }
+}

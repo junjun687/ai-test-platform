@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/test_data_manifest.schema.json",
+  "title": "Test Data Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "test_data_path", "bundles", "files", "ready"],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "test_data_path": {
+      "type": "string"
+    },
+    "bundles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data_bundle_id", "written_path", "contains_secret_refs"],
+        "properties": {
+          "data_bundle_id": {
+            "type": "string"
+          },
+          "written_path": {
+            "type": "string"
+          },
+          "contains_secret_refs": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "hash"],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ready": {
+      "type": "boolean"
+    }
+  }
+}
+

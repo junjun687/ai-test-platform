@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/run_summary.schema.json",
+  "title": "Run Summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "executor", "status", "artifacts", "next_phase"],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "executor": {
+      "type": "string",
+      "enum": ["hercules", "playwright_agent", "appium", "api_direct", "unit_runner", "manual"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["passed", "failed", "error", "timeout", "skipped", "cancelled"]
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["junit_xml", "html_report", "evidence_manifest"],
+      "properties": {
+        "junit_xml": {
+          "type": "string"
+        },
+        "html_report": {
+          "type": "string"
+        },
+        "evidence_manifest": {
+          "type": "string"
+        },
+        "execution_run": {
+          "type": "string"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "next_phase": {
+      "type": "string",
+      "enum": ["assertion_review", "failure_analysis", "none"]
+    }
+  }
+}

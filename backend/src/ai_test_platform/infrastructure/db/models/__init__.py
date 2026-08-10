@@ -1,0 +1,75 @@
+from ai_test_platform.infrastructure.db.base import Base
+from ai_test_platform.infrastructure.db.models.audit import AuditEvent
+from ai_test_platform.infrastructure.db.models.ci import CiCdIntegration, CiGateEvaluation
+from ai_test_platform.infrastructure.db.models.code import CodeRepairChange, CodeRepository
+from ai_test_platform.infrastructure.db.models.observability import SystemAlert
+from ai_test_platform.infrastructure.db.models.execution import (
+    AssertionReview,
+    DryRun,
+    EvidenceAsset,
+    ExecutionBatch,
+    ExecutionRun,
+    ExecutionRunArtifact,
+    FailureClassification,
+    JobQueue,
+    RepairApplication,
+    RepairSuggestion,
+    WorkerCommand,
+)
+from ai_test_platform.infrastructure.db.models.governance import (
+    ApprovalDecision,
+    ApprovalRequest,
+    Executor,
+    ExecutorRouteDecision,
+    ExecutorSupportedType,
+    RiskEvaluation,
+)
+from ai_test_platform.infrastructure.db.models.test_case import (
+    BddCompilation,
+    DataBundle,
+    EnvProfile,
+    ExecutableSpec,
+    FunctionalCaseGenerationRun,
+    FunctionalTestCase,
+    RequirementSource,
+    TestSuite,
+    TestCaseAssertion,
+    TestCaseVersion,
+)
+
+__all__ = [
+    "Base",
+    "AssertionReview",
+    "AuditEvent",
+    "CiCdIntegration",
+    "CiGateEvaluation",
+    "CodeRepairChange",
+    "CodeRepository",
+    "SystemAlert",
+    "DryRun",
+    "EvidenceAsset",
+    "ExecutionBatch",
+    "ExecutionRun",
+    "ExecutionRunArtifact",
+    "FailureClassification",
+    "JobQueue",
+    "RepairApplication",
+    "RepairSuggestion",
+    "WorkerCommand",
+    "ApprovalDecision",
+    "ApprovalRequest",
+    "Executor",
+    "ExecutorRouteDecision",
+    "ExecutorSupportedType",
+    "RiskEvaluation",
+    "BddCompilation",
+    "DataBundle",
+    "EnvProfile",
+    "ExecutableSpec",
+    "FunctionalCaseGenerationRun",
+    "FunctionalTestCase",
+    "RequirementSource",
+    "TestSuite",
+    "TestCaseAssertion",
+    "TestCaseVersion",
+]

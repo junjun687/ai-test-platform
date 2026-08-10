@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/env_injection_plan.schema.json",
+  "title": "Environment Injection Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "safe_env", "secret_env", "missing_required", "ready"],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "safe_env": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "secret_env": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "source", "injected", "redacted"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^secret_ref:"
+          },
+          "injected": {
+            "type": "boolean"
+          },
+          "redacted": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "missing_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ready": {
+      "type": "boolean"
+    }
+  }
+}
+

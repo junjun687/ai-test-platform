@@ -1,0 +1,15 @@
+{
+  "run_id": "RUN-20260609-0001",
+  "status": "completed",
+  "exit_code": 0,
+  "junit_xml": "runs/RUN-20260609-0001/output/run_20260609_100000/test.feature_result.xml",
+  "html_report": "runs/RUN-20260609-0001/output/run_20260609_100000/test.feature_result.html",
+  "proofs_root": "runs/RUN-20260609-0001/proofs",
+  "logs_root": "runs/RUN-20260609-0001/log_files",
+  "stdout_path": "runs/RUN-20260609-0001/stdout.log",
+  "stderr_path": "runs/RUN-20260609-0001/stderr.log",
+  "started_at": "2026-06-09T10:00:00+08:00",
+  "finished_at": "2026-06-09T10:03:20+08:00",
+  "duration_seconds": 200
+}
+

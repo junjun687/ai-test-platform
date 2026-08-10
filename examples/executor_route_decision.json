@@ -1,0 +1,12 @@
+{
+  "route_id": "ROUTE-TC-MOBILE-001",
+  "case_id": "TC-MOBILE-LOGIN-001",
+  "case_type": "mobile_native",
+  "selected_executor": "appium",
+  "decision": "routed",
+  "reasons": [
+    "The case type is mobile_native.",
+    "The appium executor is registered and available for mobile_native cases."
+  ],
+  "requires_approval": false
+}

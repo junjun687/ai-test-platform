@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/testcase_repository_record.schema.json",
+  "title": "Test Case Repository Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_id", "case_id", "version", "source", "status", "test_case", "traceability", "history"],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "source_type"],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["generated", "reviewed", "automation_screened", "bdd_compiled", "lint_passed", "executable_candidate", "blocked", "archived"]
+    },
+    "test_case": {
+      "$ref": "test_case.schema.json"
+    },
+    "traceability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement_id", "test_point_id"],
+      "properties": {
+        "requirement_id": {
+          "type": "string"
+        },
+        "test_point_id": {
+          "type": "string"
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["event", "created_at"],
+        "properties": {
+          "event": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "derived_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "feature_file": {
+          "type": "string"
+        },
+        "bdd_compile_result": {
+          "type": "string"
+        },
+        "gherkin_lint_result": {
+          "type": "string"
+        },
+        "automation_candidate_decision": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+

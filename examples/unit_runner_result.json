@@ -1,0 +1,9 @@
+{
+  "run_id": "RUN-UNIT-20260609-0001",
+  "case_id": "TC-WHITEBOX-LOGIN-001",
+  "status": "passed",
+  "junit_xml": "runs/RUN-UNIT-20260609-0001/junit.xml",
+  "coverage_report": "runs/RUN-UNIT-20260609-0001/artifacts/coverage.xml",
+  "stdout_path": "runs/RUN-UNIT-20260609-0001/artifacts/stdout.log",
+  "stderr_path": "runs/RUN-UNIT-20260609-0001/artifacts/stderr.log"
+}

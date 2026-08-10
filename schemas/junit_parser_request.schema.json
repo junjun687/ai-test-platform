@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/junit_parser_request.schema.json",
+  "title": "JUnit Parser Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "junit_xml", "case_id", "output_path"],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "junit_xml": {
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "output_path": {
+      "type": "string"
+    }
+  }
+}
+

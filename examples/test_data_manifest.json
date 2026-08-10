@@ -1,0 +1,14 @@
+{
+  "run_id": "RUN-20260609-0001",
+  "test_data_path": "runs/RUN-20260609-0001/test_data",
+  "bundles": [
+    {
+      "data_bundle_id": "normal_user_account",
+      "written_path": "runs/RUN-20260609-0001/test_data/test_data.json",
+      "contains_secret_refs": true
+    }
+  ],
+  "files": [],
+  "ready": true
+}
+

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/ci_cd_integration.schema.json",
+  "title": "CI CD Integration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["integration_id", "provider", "trigger", "suite_id", "gates", "reporting"],
+  "properties": {
+    "integration_id": {"type": "string"},
+    "provider": {"type": "string", "enum": ["github_actions", "gitlab_ci", "jenkins", "manual"]},
+    "trigger": {"type": "string", "enum": ["pull_request", "merge_main", "nightly", "release_candidate", "manual_dispatch"]},
+    "suite_id": {"type": "string"},
+    "repository_id": {"type": "string"},
+    "status_context": {"type": "string"},
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["block_on_failure", "require_approval_for_high_risk"],
+      "properties": {
+        "block_on_failure": {"type": "boolean"},
+        "require_approval_for_high_risk": {"type": "boolean"}
+      }
+    },
+    "reporting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status_check": {"type": "boolean"},
+        "junit_artifact": {"type": "boolean"},
+        "html_report": {"type": "boolean"},
+        "evidence_manifest": {"type": "boolean"}
+      }
+    }
+  }
+}

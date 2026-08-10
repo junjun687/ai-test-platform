@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/executable_spec_bdd_compile_request.schema.json",
+  "title": "Executable Spec BDD Compile Request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "env_id": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "data_bundle_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "language": {
+      "type": "string",
+      "enum": ["zh-CN", "en"],
+      "default": "en"
+    },
+    "include_traceability_tags": {
+      "type": "boolean",
+      "default": true
+    },
+    "strict_assertions": {
+      "type": "boolean",
+      "default": true
+    },
+    "request_id": {
+      "type": ["string", "null"]
+    }
+  }
+}

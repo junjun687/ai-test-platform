@@ -1,0 +1,54 @@
+{
+  "policy_id": "default-ai-test-policy",
+  "name": "默认 AI 测试执行审批策略",
+  "rules": [
+    {
+      "risk_flag": "read_only",
+      "decision": "allow",
+      "notes": "只读 UI/API 检查可以自动执行。"
+    },
+    {
+      "risk_flag": "write_data",
+      "decision": "require_approval",
+      "required_role": "release_owner",
+      "notes": "新增或修改测试数据需要确认清理策略。"
+    },
+    {
+      "risk_flag": "delete_data",
+      "decision": "block",
+      "required_role": "env_admin",
+      "notes": "删除数据默认阻断。"
+    },
+    {
+      "risk_flag": "payment",
+      "decision": "block",
+      "required_role": "release_owner",
+      "notes": "支付和扣费必须使用 mock 或沙箱支付。"
+    },
+    {
+      "risk_flag": "permission_change",
+      "decision": "require_approval",
+      "required_role": "release_owner",
+      "notes": "权限变更需要审批和回滚方案。"
+    },
+    {
+      "risk_flag": "production",
+      "decision": "block",
+      "required_role": "security_approver",
+      "notes": "生产环境默认禁止 AI 自动执行。"
+    },
+    {
+      "risk_flag": "security_scan",
+      "decision": "require_approval",
+      "required_role": "security_approver",
+      "notes": "安全测试需要限定范围和速率。"
+    },
+    {
+      "risk_flag": "python_sandbox",
+      "decision": "require_approval",
+      "required_role": "env_admin",
+      "notes": "Python sandbox 需要 tenant 权限审查。"
+    }
+  ]
+}
+

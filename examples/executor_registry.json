@@ -1,0 +1,58 @@
+{
+  "registry_id": "REGISTRY-DEFAULT-001",
+  "executors": [
+    {
+      "executor": "hercules",
+      "status": "enabled",
+      "supported_types": [
+        "ui",
+        "api",
+        "mobile_web",
+        "security",
+        "sql"
+      ],
+      "owner": "qa-platform",
+      "config_ref": "executor-config/hercules-default"
+    },
+    {
+      "executor": "playwright_agent",
+      "status": "enabled",
+      "supported_types": [
+        "ui",
+        "mobile_web"
+      ],
+      "owner": "qa-platform",
+      "config_ref": "executor-config/playwright-agent-default"
+    },
+    {
+      "executor": "appium",
+      "status": "pilot",
+      "supported_types": [
+        "mobile_native"
+      ],
+      "owner": "mobile-qa",
+      "config_ref": "executor-config/appium-pilot"
+    },
+    {
+      "executor": "unit_runner",
+      "status": "enabled",
+      "supported_types": [
+        "unit",
+        "integration",
+        "whitebox"
+      ],
+      "owner": "dev-quality",
+      "config_ref": "executor-config/unit-runner-default"
+    },
+    {
+      "executor": "api_direct",
+      "status": "pilot",
+      "supported_types": [
+        "api",
+        "integration"
+      ],
+      "owner": "qa-platform",
+      "config_ref": "executor-config/api-direct-pilot"
+    }
+  ]
+}

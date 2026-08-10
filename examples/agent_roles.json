@@ -1,0 +1,118 @@
+{
+  "roles": [
+    {
+      "role_id": "test_design_adapter",
+      "name": "Test Design Adapter",
+      "responsibilities": [
+        "调用测试用例生成 Skill",
+        "输出结构化测试用例",
+        "维护需求到用例的追溯关系"
+      ],
+      "inputs": [
+        "requirements",
+        "api_docs",
+        "code_or_prototype"
+      ],
+      "outputs": [
+        "test_case.json",
+        "coverage_matrix",
+        "open_questions"
+      ],
+      "forbidden_actions": [
+        "execute_tests",
+        "bypass_open_questions"
+      ],
+      "tools": [
+        "function-case skill"
+      ],
+      "human_gate": "none",
+      "failure_policy": {
+        "max_retries": 2,
+        "fallback": "return_open_questions"
+      }
+    },
+    {
+      "role_id": "policy_gatekeeper",
+      "name": "Policy Gatekeeper",
+      "responsibilities": [
+        "计算风险策略结果",
+        "决定 allow、require_approval 或 block",
+        "输出审批角色"
+      ],
+      "inputs": [
+        "test_case.json",
+        "env_profile.json",
+        "approval_policy.json"
+      ],
+      "outputs": [
+        "policy_decision"
+      ],
+      "forbidden_actions": [
+        "execute_tests",
+        "approve_payment",
+        "approve_production"
+      ],
+      "tools": [],
+      "human_gate": "on_risk",
+      "failure_policy": {
+        "max_retries": 0,
+        "fallback": "block_execution"
+      }
+    },
+    {
+      "role_id": "hercules_adapter",
+      "name": "Hercules Adapter",
+      "responsibilities": [
+        "生成 Hercules project_base",
+        "启动 Hercules CLI",
+        "收集 JUnit、HTML、proofs 和 logs"
+      ],
+      "inputs": [
+        "hercules_run_request.json",
+        "login.feature"
+      ],
+      "outputs": [
+        "hercules_run_result.json"
+      ],
+      "forbidden_actions": [
+        "change_test_case",
+        "override_policy_decision"
+      ],
+      "tools": [
+        "testzeus-hercules"
+      ],
+      "human_gate": "none",
+      "failure_policy": {
+        "max_retries": 1,
+        "fallback": "return_execution_error"
+      }
+    },
+    {
+      "role_id": "reality_checker",
+      "name": "Reality Checker",
+      "responsibilities": [
+        "核对 JUnit 结果与证据是否一致",
+        "识别缺失证据",
+        "输出 READY、NEEDS_WORK 或 BLOCKED"
+      ],
+      "inputs": [
+        "junit_parse_result.json",
+        "evidence_manifest.json"
+      ],
+      "outputs": [
+        "readiness_decision"
+      ],
+      "forbidden_actions": [
+        "mark_ready_without_evidence",
+        "modify_test_assets"
+      ],
+      "tools": [],
+      "human_gate": "on_failure",
+      "failure_policy": {
+        "max_retries": 0,
+        "fallback": "needs_work"
+      }
+    }
+  ]
+}
+

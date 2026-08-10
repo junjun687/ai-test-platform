@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/appium_run_result.schema.json",
+  "title": "Appium Run Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "status", "artifacts"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["passed", "failed", "error", "timeout", "cancelled"]},
+    "simulation_mode": {"type": "boolean"},
+    "platform_name": {"type": "string"},
+    "device_profile": {"type": "string"},
+    "duration_ms": {"type": "integer", "minimum": 0},
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "junit_xml": {"type": "string"},
+        "video": {"type": "string"},
+        "screenshots": {"type": "array", "items": {"type": "string"}},
+        "device_logs": {"type": "string"}
+      }
+    },
+    "error_message": {"type": "string"}
+  }
+}

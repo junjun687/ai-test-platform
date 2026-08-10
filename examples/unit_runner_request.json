@@ -1,0 +1,10 @@
+{
+  "run_id": "RUN-UNIT-20260609-0001",
+  "case_id": "TC-WHITEBOX-LOGIN-001",
+  "framework": "pytest",
+  "command_id": "pytest-login-service",
+  "workspace": "services/auth",
+  "test_selector": "tests/test_login_service.py::test_valid_password_login",
+  "artifacts_path": "runs/RUN-UNIT-20260609-0001/artifacts",
+  "coverage_required": true
+}

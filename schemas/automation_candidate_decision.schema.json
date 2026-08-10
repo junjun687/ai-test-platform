@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/automation_candidate_decision.schema.json",
+  "title": "Automation Candidate Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "version", "decision", "executor", "reasons", "blockers"],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["recommended", "conditional", "not_recommended", "blocked"]
+    },
+    "executor": {
+      "type": "string",
+      "enum": ["hercules", "playwright_agent", "appium", "api_direct", "unit_runner", "manual", "none"]
+    },
+    "automation_level": {
+      "type": "string",
+      "enum": ["unit", "api", "integration", "e2e", "manual"]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires_review": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

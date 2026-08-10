@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/requirement_source_upload_request.schema.json",
+  "title": "Requirement Source Upload Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_type", "files"],
+  "properties": {
+    "source_id": {
+      "type": ["string", "null"]
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["prd", "requirement_doc", "user_story", "api_doc", "prototype", "other"]
+    },
+    "title": {
+      "type": ["string", "null"]
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["filename", "content_base64"],
+        "properties": {
+          "filename": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content_base64": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "mime_type": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "default": {}
+    }
+  }
+}

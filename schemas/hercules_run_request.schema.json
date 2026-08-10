@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/hercules_run_request.schema.json",
+  "title": "Hercules Run Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "feature_file", "project_base", "test_data_path", "env", "llm"],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "feature_file": {
+      "type": "string"
+    },
+    "project_base": {
+      "type": "string"
+    },
+    "test_data_path": {
+      "type": "string"
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "required": ["AUTO_MODE", "TELEMETRY_ENABLED", "HEADLESS", "RECORD_VIDEO", "TAKE_SCREENSHOTS", "CAPTURE_NETWORK"]
+    },
+    "llm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "api_type", "api_key_secret_ref"],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "api_type": {
+          "type": "string"
+        },
+        "base_url": {
+          "type": "string"
+        },
+        "api_key_secret_ref": {
+          "type": "string",
+          "pattern": "^secret_ref:"
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "default": 0
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_completion_tokens": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1800
+    }
+  }
+}
+

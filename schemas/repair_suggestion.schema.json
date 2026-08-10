@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/repair_suggestion.schema.json",
+  "title": "Repair Suggestion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["suggestion_id", "run_id", "case_id", "type", "summary", "proposed_changes", "risk", "requires_review"],
+  "properties": {
+    "suggestion_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "type": {
+      "type": "string",
+      "enum": ["bdd_update", "assertion_update", "data_update", "env_update", "wait_strategy_update", "sandbox_helper_update", "no_auto_fix"]
+    },
+    "summary": {"type": "string"},
+    "proposed_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "change"],
+        "properties": {
+          "target": {"type": "string"},
+          "change": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "risk": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
+    "requires_review": {"type": "boolean"},
+    "dry_run_allowed": {"type": "boolean", "default": false}
+  }
+}
+

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/data_bundle.schema.json",
+  "title": "Test Data Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data_bundle_id", "scope", "data_type", "setup", "teardown"],
+  "properties": {
+    "data_bundle_id": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["case", "suite", "run", "environment"]
+    },
+    "data_type": {
+      "type": "string",
+      "enum": ["account_pool", "fixture", "generated", "api_seed", "sql_seed", "file", "mock"]
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "setup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy"],
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": ["reuse", "generate", "api_seed", "sql_seed", "ui_seed", "mock", "none"]
+        },
+        "script": {
+          "type": "string"
+        },
+        "health_check": {
+          "type": "string"
+        }
+      }
+    },
+    "teardown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy"],
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": ["delete", "rollback", "soft_delete", "expire", "none"]
+        },
+        "script": {
+          "type": "string"
+        }
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "enum": ["run_id", "case_id", "suite_id", "none"]
+        },
+        "unique_suffix": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/unit_runner_request.schema.json",
+  "title": "Unit Runner Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "framework", "command_id", "workspace", "artifacts_path"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "framework": {"type": "string", "enum": ["pytest", "jest", "junit", "go_test", "maven", "gradle"]},
+    "command_id": {"type": "string"},
+    "workspace": {"type": "string"},
+    "test_selector": {"type": "string"},
+    "artifacts_path": {"type": "string"},
+    "coverage_required": {"type": "boolean", "default": false}
+  }
+}
+

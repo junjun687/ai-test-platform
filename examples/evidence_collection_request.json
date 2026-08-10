@@ -1,0 +1,11 @@
+{
+  "run_id": "RUN-20260609-0001",
+  "case_id": "TC-LOGIN-001",
+  "proofs_root": "runs/RUN-20260609-0001/proofs",
+  "logs_root": "runs/RUN-20260609-0001/log_files",
+  "junit_xml": "runs/RUN-20260609-0001/output/run_20260609_100000/test.feature_result.xml",
+  "html_report": "runs/RUN-20260609-0001/output/run_20260609_100000/test.feature_result.html",
+  "output_path": "runs/RUN-20260609-0001/manifests/evidence_manifest.json",
+  "redaction_required": true
+}
+

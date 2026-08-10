@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/failure_classification_result.schema.json",
+  "title": "Failure Classification Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "primary_category", "confidence", "evidence_refs", "rationale"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "primary_category": {
+      "type": "string",
+      "enum": [
+        "product_bug",
+        "test_case_issue",
+        "assertion_issue",
+        "locator_issue",
+        "test_data_issue",
+        "environment_issue",
+        "permission_issue",
+        "model_tool_issue",
+        "flaky_timing_issue",
+        "executor_issue",
+        "unknown"
+      ]
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "rationale": {"type": "string"},
+    "requires_human_review": {"type": "boolean", "default": true}
+  }
+}
+

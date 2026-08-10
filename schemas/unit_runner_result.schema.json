@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/unit_runner_result.schema.json",
+  "title": "Unit Runner Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "status", "junit_xml"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["passed", "failed", "error", "timeout", "cancelled"]},
+    "junit_xml": {"type": "string"},
+    "coverage_report": {"type": "string"},
+    "stdout_path": {"type": "string"},
+    "stderr_path": {"type": "string"}
+  }
+}
+

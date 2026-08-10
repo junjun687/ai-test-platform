@@ -1,0 +1,32 @@
+# Python
+backend/.venv/
+backend/.pytest_cache/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+!.env.example
+
+# Frontend build/cache
+node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# Local runtime state
+.ai-test-platform/
+artifacts/
+backend/.tmp/
+*.db
+*.sqlite
+*.sqlite3
+local-mysql-run/
+local-mysql-3307-data/
+.local-mysql-run/
+.local-mysql-3307/
+
+# OS/editor noise
+.DS_Store
+.idea/

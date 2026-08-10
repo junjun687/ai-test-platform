@@ -1,0 +1,32 @@
+{
+  "case_id": "WORKBENCH-PLAYWRIGHT-HEALTH",
+  "case_version": 1,
+  "executor": "playwright_agent",
+  "env_id": "flow_recorder_browser",
+  "adapter_payload": {
+    "playwright_agent": {
+      "target_url": "http://127.0.0.1:5177/healthz",
+      "browser": "chromium",
+      "channel": "chromium",
+      "headless": true,
+      "viewport": {"width": 1280, "height": 720},
+      "timeout_ms": 15000,
+      "screenshot": true,
+      "full_page": true,
+      "trace": true,
+      "video": true,
+      "actions": [
+        {
+          "action": "goto",
+          "url": "http://127.0.0.1:5177/healthz",
+          "wait_until": "domcontentloaded"
+        },
+        {
+          "action": "expect_text",
+          "css": "body",
+          "value": "\"status\": \"ok\""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "RUN-20260609-0001",
+  "case_id": "TC-LOGIN-001",
+  "executor": "hercules",
+  "status": "passed",
+  "artifacts": {
+    "junit_xml": "runs/RUN-20260609-0001/output/run_20260609_100000/test.feature_result.xml",
+    "html_report": "runs/RUN-20260609-0001/output/run_20260609_100000/test.feature_result.html",
+    "evidence_manifest": "runs/RUN-20260609-0001/manifests/evidence_manifest.json",
+    "execution_run": "runs/RUN-20260609-0001/manifests/execution_run.json"
+  },
+  "metrics": {
+    "duration_seconds": 200,
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "next_phase": "assertion_review"
+}
+

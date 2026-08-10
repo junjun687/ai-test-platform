@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/executor_route_decision.schema.json",
+  "title": "Executor Route Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["route_id", "case_id", "case_type", "selected_executor", "decision", "reasons"],
+  "properties": {
+    "route_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "case_type": {"type": "string"},
+    "selected_executor": {"type": "string", "enum": ["hercules", "playwright_agent", "appium", "api_direct", "unit_runner", "manual", "none"]},
+    "decision": {"type": "string", "enum": ["routed", "blocked", "manual_only"]},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "requires_approval": {"type": "boolean", "default": false}
+  }
+}

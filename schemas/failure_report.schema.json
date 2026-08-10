@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/failure_report.schema.json",
+  "title": "Failure Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["report_id", "run_id", "case_id", "status", "summary", "classification", "expected_actual_evidence_refs", "next_action"],
+  "properties": {
+    "report_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["needs_triage", "ready_for_fix_suggestion", "inconclusive"]},
+    "summary": {"type": "string"},
+    "classification": {"$ref": "failure_classification_result.schema.json"},
+    "expected_actual_evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "next_action": {"type": "string", "enum": ["human_review", "generate_repair_suggestion", "rerun", "stop"]}
+  }
+}
+

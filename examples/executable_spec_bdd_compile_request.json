@@ -1,0 +1,10 @@
+{
+  "request_id": "BDD-REQ-XSPEC-LOGIN-UI-001-v1",
+  "env_id": "web_test_env",
+  "data_bundle_ids": [
+    "normal_user_account"
+  ],
+  "language": "zh-CN",
+  "include_traceability_tags": true,
+  "strict_assertions": true
+}

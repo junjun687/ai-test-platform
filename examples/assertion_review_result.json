@@ -1,0 +1,37 @@
+{
+  "run_id": "RUN-20260609-0002",
+  "case_id": "TC-LOGIN-001",
+  "status": "failed",
+  "assertions": [
+    {
+      "assertion_id": "AS-LOGIN-001",
+      "status": "failed",
+      "expected": {
+        "url_contains": "/home"
+      },
+      "actual": {
+        "url": "https://test.example.com/login"
+      },
+      "evidence_refs": [
+        "EV-RUN-20260609-0002-001"
+      ],
+      "llm_judged": false,
+      "message": "URL did not contain /home after login action."
+    },
+    {
+      "assertion_id": "AS-LOGIN-002",
+      "status": "inconclusive",
+      "expected": {
+        "text_source": "normal_user_account.display_name"
+      },
+      "actual": {},
+      "evidence_refs": [
+        "EV-RUN-20260609-0002-001"
+      ],
+      "llm_judged": true,
+      "message": "Home page was not reached, so display name assertion could not be evaluated."
+    }
+  ],
+  "evidence_gaps": []
+}
+

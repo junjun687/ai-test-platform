@@ -1,0 +1,12 @@
+{
+  "approval_id": "APPROVAL-RS-RUN-20260609-0002-001",
+  "decision_id": "DECISION-APPROVAL-RS-RUN-20260609-0002-001",
+  "decision": "approved",
+  "decided_by": "user:qa_lead",
+  "decided_at": "2026-06-09T10:32:00+08:00",
+  "reason": "Dry-run is lint-only and the proposed BDD update is scoped to a locator wording change.",
+  "conditions": [
+    "Run lint-only dry-run before updating executable BDD",
+    "Keep the original failure evidence linked to the repair suggestion"
+  ]
+}

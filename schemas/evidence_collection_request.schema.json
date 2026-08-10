@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/evidence_collection_request.schema.json",
+  "title": "Evidence Collection Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "proofs_root", "logs_root", "junit_xml", "html_report", "output_path"],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "proofs_root": {
+      "type": "string"
+    },
+    "logs_root": {
+      "type": "string"
+    },
+    "junit_xml": {
+      "type": "string"
+    },
+    "html_report": {
+      "type": "string"
+    },
+    "output_path": {
+      "type": "string"
+    },
+    "redaction_required": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}
+

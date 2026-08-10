@@ -1,0 +1,12 @@
+{
+  "dry_run_id": "DR-RUN-20260609-0002-001",
+  "suggestion_id": "RS-RUN-20260609-0002-001",
+  "run_id": "RUN-20260609-0002",
+  "case_id": "TC-LOGIN-001",
+  "mode": "lint_only",
+  "targets": [
+    "BDD step"
+  ],
+  "requires_approval_before_execute": false
+}
+

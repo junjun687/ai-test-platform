@@ -1,0 +1,26 @@
+{
+  "run_id": "RUN-20260609-0001",
+  "feature_file": "runs/RUN-20260609-0001/input/test.feature",
+  "project_base": "runs/RUN-20260609-0001",
+  "test_data_path": "runs/RUN-20260609-0001/test_data",
+  "env": {
+    "AUTO_MODE": "1",
+    "TELEMETRY_ENABLED": "0",
+    "HEADLESS": "true",
+    "RECORD_VIDEO": "true",
+    "TAKE_SCREENSHOTS": "true",
+    "CAPTURE_NETWORK": "true",
+    "RUN_DEVICE": "desktop",
+    "SAVE_CHAT_LOGS_TO_FILE": "true",
+    "LOG_MESSAGES_FORMAT": "json"
+  },
+  "llm": {
+    "model": "gpt-4o",
+    "api_type": "openai",
+    "api_key_secret_ref": "secret_ref:llm/openai/default",
+    "temperature": 0,
+    "max_tokens": 4096
+  },
+  "timeout_seconds": 1800
+}
+

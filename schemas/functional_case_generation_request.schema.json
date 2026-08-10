@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/functional_case_generation_request.schema.json",
+  "title": "Functional Case Generation Request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "worker_id": {
+      "type": ["string", "null"]
+    },
+    "trace_id": {
+      "type": ["string", "null"]
+    },
+    "max_cases": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 20
+    },
+    "language": {
+      "type": "string",
+      "enum": ["zh-CN", "en"],
+      "default": "zh-CN"
+    },
+    "llm_model": {
+      "type": ["string", "null"]
+    },
+    "regenerate_existing": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

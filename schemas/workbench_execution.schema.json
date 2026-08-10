@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/workbench_execution.schema.json",
+  "title": "Desktop Workbench Execution",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "executor", "env_id", "adapter_payload"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "case_version": {"type": "integer", "minimum": 1, "default": 1},
+    "executor": {
+      "type": "string",
+      "enum": ["api_direct", "appium", "hercules", "playwright_agent", "unit_runner", "manual"]
+    },
+    "env_id": {"type": "string", "minLength": 1},
+    "delay_ms": {"type": "integer", "minimum": 0, "maximum": 30000, "default": 0},
+    "adapter_payload": {
+      "type": "object",
+      "description": "Payload consumed by the existing executor adapter contract.",
+      "additionalProperties": true
+    }
+  }
+}

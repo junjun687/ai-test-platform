@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/dry_run_request.schema.json",
+  "title": "Dry Run Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dry_run_id", "suggestion_id", "run_id", "case_id", "mode", "targets"],
+  "properties": {
+    "dry_run_id": {"type": "string"},
+    "suggestion_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "mode": {"type": "string", "enum": ["lint_only", "compile_only", "test_env_execute"]},
+    "targets": {"type": "array", "items": {"type": "string"}},
+    "requires_approval_before_execute": {"type": "boolean", "default": true}
+  }
+}
+

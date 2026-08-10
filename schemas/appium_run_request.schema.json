@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/appium_run_request.schema.json",
+  "title": "Appium Run Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "platform_name", "device_profile", "appium_server_url", "app_ref", "feature_file", "artifacts_path"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "platform_name": {"type": "string", "enum": ["Android", "iOS"]},
+    "device_profile": {"type": "string"},
+    "appium_server_url": {"type": "string"},
+    "app_ref": {"type": "string"},
+    "feature_file": {"type": "string"},
+    "artifacts_path": {"type": "string"},
+    "timeout_seconds": {"type": "integer", "minimum": 1},
+    "simulation_mode": {"type": "boolean"},
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "scenario_steps": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/assertion_review_result.schema.json",
+  "title": "Assertion Review Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "status", "assertions", "evidence_gaps"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["passed", "failed", "inconclusive"]},
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assertion_id", "status", "expected", "actual", "evidence_refs", "llm_judged"],
+        "properties": {
+          "assertion_id": {"type": "string"},
+          "status": {"type": "string", "enum": ["passed", "failed", "inconclusive"]},
+          "expected": {"type": "object"},
+          "actual": {"type": "object"},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}},
+          "llm_judged": {"type": "boolean"},
+          "message": {"type": "string"}
+        }
+      }
+    },
+    "evidence_gaps": {"type": "array", "items": {"type": "string"}}
+  }
+}
+

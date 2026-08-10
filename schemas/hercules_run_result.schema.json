@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/hercules_run_result.schema.json",
+  "title": "Hercules Run Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "status", "exit_code", "started_at", "finished_at"],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "failed", "error", "timeout", "cancelled"]
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "junit_xml": {
+      "type": "string"
+    },
+    "html_report": {
+      "type": "string"
+    },
+    "proofs_root": {
+      "type": "string"
+    },
+    "logs_root": {
+      "type": "string"
+    },
+    "stdout_path": {
+      "type": "string"
+    },
+    "stderr_path": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "error_message": {
+      "type": "string"
+    }
+  }
+}
+

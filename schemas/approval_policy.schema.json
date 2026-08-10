@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/approval_policy.schema.json",
+  "title": "Approval Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["policy_id", "name", "rules"],
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["risk_flag", "decision"],
+        "properties": {
+          "risk_flag": {
+            "type": "string",
+            "enum": ["read_only", "write_data", "delete_data", "payment", "permission_change", "production", "security_scan", "python_sandbox"]
+          },
+          "decision": {
+            "type": "string",
+            "enum": ["allow", "require_approval", "block"]
+          },
+          "required_role": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
+

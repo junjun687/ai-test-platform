@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/bdd_compile_result.schema.json",
+  "title": "BDD Compile Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "case_id", "version", "status", "feature_file_name", "feature_text", "warnings", "blockers"],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "executable_spec_id": {
+      "type": "string"
+    },
+    "functional_case_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["compiled", "blocked"]
+    },
+    "feature_file_name": {
+      "type": "string"
+    },
+    "feature_text": {
+      "type": "string"
+    },
+    "feature_hash": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

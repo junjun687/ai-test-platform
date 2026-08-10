@@ -1,0 +1,101 @@
+{
+  "record_id": "TCR-TC-LOGIN-001-v1",
+  "case_id": "TC-LOGIN-001",
+  "version": 1,
+  "source": {
+    "source_id": "SRC-LOGIN-PRD-001",
+    "source_type": "prd"
+  },
+  "status": "automation_screened",
+  "test_case": {
+    "case_id": "TC-LOGIN-001",
+    "version": 1,
+    "requirement_id": "REQ-LOGIN-001",
+    "test_point_id": "TP-LOGIN-001",
+    "title": "已注册用户使用正确账号密码登录成功",
+    "description": "验证普通用户可以通过手机号和密码登录 Web 测试环境。",
+    "type": "ui",
+    "method": "blackbox",
+    "priority": "P1",
+    "automation_level": "e2e",
+    "automation_candidate": true,
+    "executor_hint": "hercules",
+    "preconditions": [
+      "Web 测试环境可访问",
+      "普通测试账号存在且未锁定"
+    ],
+    "steps": [
+      "打开登录页",
+      "输入普通测试账号的手机号",
+      "输入普通测试账号的密码",
+      "点击登录按钮"
+    ],
+    "expected_results": [
+      "页面跳转到首页",
+      "首页显示当前用户姓名"
+    ],
+    "data_requirements": [
+      "normal_user_account"
+    ],
+    "environment_requirements": [
+      "web_test_env"
+    ],
+    "assertions": [
+      {
+        "assertion_id": "AS-LOGIN-001",
+        "assertion_type": "url_contains",
+        "target": "ui",
+        "expected": {
+          "contains": "/home"
+        },
+        "required_evidence": [
+          "screenshot",
+          "junit_xml"
+        ]
+      },
+      {
+        "assertion_id": "AS-LOGIN-002",
+        "assertion_type": "dom_text",
+        "target": "ui",
+        "expected": {
+          "text_source": "normal_user_account.display_name"
+        },
+        "required_evidence": [
+          "screenshot"
+        ]
+      }
+    ],
+    "risk_level": "low",
+    "risk_flags": [
+      "read_only"
+    ],
+    "review_status": "reviewed",
+    "tags": [
+      "smoke",
+      "login",
+      "web"
+    ]
+  },
+  "traceability": {
+    "requirement_id": "REQ-LOGIN-001",
+    "test_point_id": "TP-LOGIN-001"
+  },
+  "history": [
+    {
+      "event": "created_from_function_case_skill",
+      "created_at": "2026-06-09T10:00:00+08:00",
+      "actor": "test_design_adapter",
+      "notes": "Generated from SRC-LOGIN-PRD-001."
+    },
+    {
+      "event": "automation_screened",
+      "created_at": "2026-06-09T10:05:00+08:00",
+      "actor": "automation_candidate_filter",
+      "notes": "Recommended for Hercules E2E execution."
+    }
+  ],
+  "derived_artifacts": {
+    "automation_candidate_decision": "examples/automation_candidate_decision.json"
+  }
+}
+

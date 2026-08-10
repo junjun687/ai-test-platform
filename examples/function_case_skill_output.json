@@ -1,0 +1,108 @@
+{
+  "source_id": "SRC-LOGIN-PRD-001",
+  "source_type": "prd",
+  "requirements": [
+    {
+      "requirement_id": "REQ-LOGIN-001",
+      "title": "用户登录",
+      "description": "已注册用户可以使用手机号和密码登录 Web 系统。"
+    }
+  ],
+  "test_points": [
+    {
+      "test_point_id": "TP-LOGIN-001",
+      "requirement_id": "REQ-LOGIN-001",
+      "title": "正确账号密码登录成功",
+      "risk": "核心链路不可用会阻断用户进入系统。"
+    }
+  ],
+  "test_cases": [
+    {
+      "case_id": "TC-LOGIN-001",
+      "version": 1,
+      "requirement_id": "REQ-LOGIN-001",
+      "test_point_id": "TP-LOGIN-001",
+      "title": "已注册用户使用正确账号密码登录成功",
+      "description": "验证普通用户可以通过手机号和密码登录 Web 测试环境。",
+      "type": "ui",
+      "method": "blackbox",
+      "priority": "P1",
+      "automation_level": "e2e",
+      "automation_candidate": true,
+      "executor_hint": "hercules",
+      "preconditions": [
+        "Web 测试环境可访问",
+        "普通测试账号存在且未锁定"
+      ],
+      "steps": [
+        "打开登录页",
+        "输入普通测试账号的手机号",
+        "输入普通测试账号的密码",
+        "点击登录按钮"
+      ],
+      "expected_results": [
+        "页面跳转到首页",
+        "首页显示当前用户姓名"
+      ],
+      "data_requirements": [
+        "normal_user_account"
+      ],
+      "environment_requirements": [
+        "web_test_env"
+      ],
+      "assertions": [
+        {
+          "assertion_id": "AS-LOGIN-001",
+          "assertion_type": "url_contains",
+          "target": "ui",
+          "expected": {
+            "contains": "/home"
+          },
+          "required_evidence": [
+            "screenshot",
+            "junit_xml"
+          ]
+        },
+        {
+          "assertion_id": "AS-LOGIN-002",
+          "assertion_type": "dom_text",
+          "target": "ui",
+          "expected": {
+            "text_source": "normal_user_account.display_name"
+          },
+          "required_evidence": [
+            "screenshot"
+          ]
+        }
+      ],
+      "risk_level": "low",
+      "risk_flags": [
+        "read_only"
+      ],
+      "review_status": "generated",
+      "tags": [
+        "smoke",
+        "login",
+        "web"
+      ]
+    }
+  ],
+  "coverage_matrix": [
+    {
+      "requirement_id": "REQ-LOGIN-001",
+      "test_point_id": "TP-LOGIN-001",
+      "case_id": "TC-LOGIN-001",
+      "coverage_status": "covered"
+    }
+  ],
+  "open_questions": [],
+  "automation_candidates": [
+    {
+      "case_id": "TC-LOGIN-001",
+      "recommendation": "recommended",
+      "automation_level": "e2e",
+      "reason": "核心冒烟链路，步骤明确，断言可通过 URL 和页面文本验证。"
+    }
+  ]
+}
+

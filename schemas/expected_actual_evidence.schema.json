@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/expected_actual_evidence.schema.json",
+  "title": "Expected Actual Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "items"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "case_id": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assertion_id", "expected", "actual", "gap", "evidence_refs", "status"],
+        "properties": {
+          "assertion_id": {"type": "string"},
+          "expected": {"type": "object"},
+          "actual": {"type": "object"},
+          "gap": {"type": "string"},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}},
+          "status": {"type": "string", "enum": ["matched", "mismatched", "inconclusive"]},
+          "llm_judged": {"type": "boolean", "default": false}
+        }
+      }
+    }
+  }
+}
+

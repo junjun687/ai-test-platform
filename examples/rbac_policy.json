@@ -1,0 +1,84 @@
+{
+  "policy_id": "RBAC-DEFAULT-001",
+  "roles": [
+    {
+      "role": "test_designer",
+      "permissions": [
+        {
+          "action": "create_test_case",
+          "resource": "test_case"
+        },
+        {
+          "action": "compile_bdd",
+          "resource": "bdd_feature"
+        }
+      ]
+    },
+    {
+      "role": "reviewer",
+      "permissions": [
+        {
+          "action": "review_test_case",
+          "resource": "test_case"
+        },
+        {
+          "action": "approve_repair",
+          "resource": "repair_suggestion"
+        }
+      ]
+    },
+    {
+      "role": "executor",
+      "permissions": [
+        {
+          "action": "request_execution",
+          "resource": "execution_run"
+        }
+      ]
+    },
+    {
+      "role": "env_admin",
+      "permissions": [
+        {
+          "action": "manage_environment",
+          "resource": "environment"
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "permissions": [
+        {
+          "action": "manage_executor",
+          "resource": "executor"
+        },
+        {
+          "action": "view_sensitive_logs",
+          "resource": "audit_log"
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "actor": "user:qa_lead",
+      "roles": [
+        "reviewer",
+        "executor"
+      ]
+    },
+    {
+      "actor": "agent:repair_advisor",
+      "roles": [
+        "test_designer"
+      ]
+    },
+    {
+      "actor": "user:platform_admin",
+      "roles": [
+        "admin",
+        "env_admin"
+      ]
+    }
+  ]
+}

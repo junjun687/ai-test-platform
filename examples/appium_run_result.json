@@ -1,0 +1,14 @@
+{
+  "run_id": "RUN-APPIUM-20260609-0001",
+  "case_id": "TC-MOBILE-LOGIN-001",
+  "status": "passed",
+  "artifacts": {
+    "junit_xml": "runs/RUN-APPIUM-20260609-0001/junit.xml",
+    "video": "runs/RUN-APPIUM-20260609-0001/artifacts/session.mp4",
+    "screenshots": [
+      "runs/RUN-APPIUM-20260609-0001/artifacts/01-login-screen.png",
+      "runs/RUN-APPIUM-20260609-0001/artifacts/02-home-screen.png"
+    ],
+    "device_logs": "runs/RUN-APPIUM-20260609-0001/artifacts/device.log"
+  }
+}

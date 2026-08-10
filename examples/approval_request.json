@@ -1,0 +1,13 @@
+{
+  "approval_id": "APPROVAL-RS-RUN-20260609-0002-001",
+  "trace_id": "TRACE-20260609-0005",
+  "requested_by": "agent:repair_advisor",
+  "resource_type": "repair_suggestion",
+  "resource_id": "RS-RUN-20260609-0002-001",
+  "action": "approve_repair",
+  "risk_evaluation_id": "RISK-RS-RUN-20260609-0002-001",
+  "required_role": "reviewer",
+  "status": "requested",
+  "created_at": "2026-06-09T10:20:00+08:00",
+  "expires_at": "2026-06-10T10:20:00+08:00"
+}

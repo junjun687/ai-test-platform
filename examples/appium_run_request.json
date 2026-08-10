@@ -1,0 +1,11 @@
+{
+  "run_id": "RUN-APPIUM-20260609-0001",
+  "case_id": "TC-MOBILE-LOGIN-001",
+  "platform_name": "Android",
+  "device_profile": "pixel_8_android_15",
+  "appium_server_url": "http://127.0.0.1:4723",
+  "app_ref": "apps/login-demo-debug.apk",
+  "feature_file": "features/mobile/login.feature",
+  "artifacts_path": "runs/RUN-APPIUM-20260609-0001/artifacts",
+  "timeout_seconds": 900
+}

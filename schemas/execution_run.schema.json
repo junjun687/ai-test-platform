@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/execution_run.schema.json",
+  "title": "Execution Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "case_version", "executor", "env_id", "status"],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "suite_id": {
+      "type": "string"
+    },
+    "executable_spec_id": {
+      "type": "string"
+    },
+    "functional_case_id": {
+      "type": "string"
+    },
+    "functional_case_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "case_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "feature_file_hash": {
+      "type": "string"
+    },
+    "executor": {
+      "type": "string",
+      "enum": ["hercules", "playwright_agent", "appium", "api_direct", "unit_runner", "manual"]
+    },
+    "env_id": {
+      "type": "string"
+    },
+    "data_bundle_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "status": {
+      "type": "string",
+      "enum": ["queued", "running", "passed", "failed", "error", "skipped", "blocked", "cancelled"]
+    },
+    "failure_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "harness": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "workspace": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "plan": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "state": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "verify": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "trace": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "junit_xml": {
+          "type": "string"
+        },
+        "html_report": {
+          "type": "string"
+        },
+        "evidence_manifest": {
+          "type": "string"
+        },
+        "playwright_mcp_config": {
+          "type": "string"
+        },
+        "proofs_root": {
+          "type": "string"
+        },
+        "logs_root": {
+          "type": "string"
+        },
+        "screenshots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "videos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "network_logs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "agent_logs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "planner_logs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "run_id": "RUN-20260609-0001",
+  "junit_xml": "runs/RUN-20260609-0001/output/run_20260609_100000/test.feature_result.xml",
+  "case_id": "TC-LOGIN-001",
+  "output_path": "runs/RUN-20260609-0001/manifests/junit_parse_result.json"
+}
+

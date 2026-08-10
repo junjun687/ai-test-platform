@@ -1,0 +1,36 @@
+{
+  "run_id": "RUN-20260609-0001",
+  "source_file": "runs/RUN-20260609-0001/output/run_20260609_100000/test.feature_result.xml",
+  "status": "passed",
+  "summary": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time": 200
+  },
+  "testcases": [
+    {
+      "case_id": "TC-LOGIN-001",
+      "name": "已注册用户使用正确账号密码登录成功",
+      "classname": "用户登录",
+      "status": "passed",
+      "system_out": [
+        "Final Response: Login completed and the home page displayed the current user's display name."
+      ],
+      "properties": {
+        "Feature File": "runs/RUN-20260609-0001/gherkin_files/login.feature",
+        "Proofs Base Folder": "runs/RUN-20260609-0001/proofs/login/run_20260609_100000",
+        "Proofs Screenshot": "runs/RUN-20260609-0001/proofs/login/run_20260609_100000/screenshots",
+        "Proofs Video": "runs/RUN-20260609-0001/proofs/login/run_20260609_100000/videos/video.webm",
+        "Network Logs": "runs/RUN-20260609-0001/proofs/login/run_20260609_100000/network_logs.json",
+        "Agents Internal Logs": "runs/RUN-20260609-0001/log_files/login/run_20260609_100000"
+      },
+      "evidence_refs": [
+        "EV-RUN-20260609-0001-001",
+        "EV-RUN-20260609-0001-002"
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/test_case.schema.json",
+  "title": "Structured Test Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "requirement_id",
+    "test_point_id",
+    "title",
+    "type",
+    "priority",
+    "preconditions",
+    "steps",
+    "expected_results",
+    "automation_candidate",
+    "review_status"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^TC-[A-Z0-9_-]+$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "requirement_id": {
+      "type": "string"
+    },
+    "test_point_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["ui", "api", "mobile_web", "mobile_native", "unit", "integration", "performance", "security", "sql"]
+    },
+    "method": {
+      "type": "string",
+      "enum": ["blackbox", "whitebox", "graybox", "exploratory", "unknown"],
+      "default": "unknown"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"]
+    },
+    "automation_level": {
+      "type": "string",
+      "enum": ["unit", "api", "integration", "e2e", "manual", "unknown"],
+      "default": "unknown"
+    },
+    "automation_candidate": {
+      "type": "boolean"
+    },
+    "executor_hint": {
+      "type": "string",
+      "enum": ["hercules", "playwright_agent", "appium", "api_direct", "unit_runner", "manual", "auto_route"],
+      "default": "auto_route"
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "expected_results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "data_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "environment_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assertion_type", "target", "expected"],
+        "properties": {
+          "assertion_id": {
+            "type": "string"
+          },
+          "assertion_type": {
+            "type": "string",
+            "enum": ["dom_text", "url_contains", "api_status", "json_field", "db_record", "log_contains", "visual", "llm_judge"]
+          },
+          "target": {
+            "type": "string",
+            "enum": ["ui", "api", "db", "log", "visual", "agent"]
+          },
+          "expected": {
+            "type": "object"
+          },
+          "required_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["screenshot", "video", "network_log", "agent_log", "junit_xml", "db_query", "api_response", "appium_request", "appium_result"]
+            },
+            "default": []
+          }
+        }
+      },
+      "default": []
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"],
+      "default": "medium"
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["read_only", "write_data", "delete_data", "payment", "permission_change", "production", "security_scan", "python_sandbox"]
+      },
+      "default": []
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["draft", "generated", "reviewed", "bdd_compiled", "executable", "approved", "runnable", "archived"]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  }
+}

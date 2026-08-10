@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/bdd_compile_request.schema.json",
+  "title": "BDD Compile Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_id", "record", "env_profile", "data_bundles", "automation_decision", "options"],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "record": {
+      "$ref": "testcase_repository_record.schema.json"
+    },
+    "env_profile": {
+      "$ref": "env_profile.schema.json"
+    },
+    "data_bundles": {
+      "type": "array",
+      "items": {
+        "$ref": "data_bundle.schema.json"
+      }
+    },
+    "automation_decision": {
+      "$ref": "automation_candidate_decision.schema.json"
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "type": "string",
+          "enum": ["zh-CN", "en"],
+          "default": "en"
+        },
+        "include_traceability_tags": {
+          "type": "boolean",
+          "default": true
+        },
+        "strict_assertions": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  }
+}
+

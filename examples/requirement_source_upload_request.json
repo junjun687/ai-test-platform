@@ -1,0 +1,15 @@
+{
+  "source_id": "SRC-UPLOAD-LOGIN-001",
+  "source_type": "prd",
+  "title": "登录能力 PRD 上传",
+  "files": [
+    {
+      "filename": "login-prd.md",
+      "content_base64": "55So5oi35Y+v5Lul5L2/55So5q2j56Gu6LSm5Y+35a+G56CB55m75b2V57O757uf44CC",
+      "mime_type": "text/markdown"
+    }
+  ],
+  "metadata": {
+    "origin": "upload"
+  }
+}

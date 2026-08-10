@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/function_case_skill_output.schema.json",
+  "title": "Function Case Skill Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_id", "requirements", "test_points", "test_cases", "coverage_matrix", "open_questions", "automation_candidates"],
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": ["prd", "api_doc", "code", "prototype", "mobile_requirement", "mixed"]
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement_id", "title"],
+        "properties": {
+          "requirement_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "test_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["test_point_id", "requirement_id", "title"],
+        "properties": {
+          "test_point_id": {
+            "type": "string"
+          },
+          "requirement_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "risk": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "test_cases": {
+      "type": "array",
+      "items": {
+        "$ref": "test_case.schema.json"
+      }
+    },
+    "coverage_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirement_id", "test_point_id", "case_id"],
+        "properties": {
+          "requirement_id": {
+            "type": "string"
+          },
+          "test_point_id": {
+            "type": "string"
+          },
+          "case_id": {
+            "type": "string"
+          },
+          "coverage_status": {
+            "type": "string",
+            "enum": ["covered", "partial", "missing"],
+            "default": "covered"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question_id", "question", "impact"],
+        "properties": {
+          "question_id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "related_case_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "automation_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "recommendation", "automation_level", "reason"],
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string",
+            "enum": ["recommended", "conditional", "not_recommended"]
+          },
+          "automation_level": {
+            "type": "string",
+            "enum": ["unit", "api", "integration", "e2e", "manual"]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
+

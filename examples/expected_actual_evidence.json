@@ -1,0 +1,35 @@
+{
+  "run_id": "RUN-20260609-0002",
+  "case_id": "TC-LOGIN-001",
+  "items": [
+    {
+      "assertion_id": "AS-LOGIN-001",
+      "expected": {
+        "url_contains": "/home"
+      },
+      "actual": {
+        "url": "https://test.example.com/login"
+      },
+      "gap": "Expected navigation to home page, but browser remained on login page.",
+      "evidence_refs": [
+        "EV-RUN-20260609-0002-001"
+      ],
+      "status": "mismatched",
+      "llm_judged": false
+    },
+    {
+      "assertion_id": "AS-LOGIN-002",
+      "expected": {
+        "dom_text": "normal_user_account.display_name"
+      },
+      "actual": {},
+      "gap": "Display name could not be checked because the home page was not reached.",
+      "evidence_refs": [
+        "EV-RUN-20260609-0002-001"
+      ],
+      "status": "inconclusive",
+      "llm_judged": true
+    }
+  ]
+}
+

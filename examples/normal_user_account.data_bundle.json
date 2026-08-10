@@ -1,0 +1,23 @@
+{
+  "data_bundle_id": "normal_user_account",
+  "scope": "case",
+  "data_type": "account_pool",
+  "values": {
+    "phone": "secret_ref:accounts/normal_user/phone",
+    "password": "secret_ref:accounts/normal_user/password",
+    "display_name": "测试用户"
+  },
+  "files": [],
+  "setup": {
+    "strategy": "reuse",
+    "health_check": "login_precheck"
+  },
+  "teardown": {
+    "strategy": "none"
+  },
+  "isolation": {
+    "namespace": "run_id",
+    "unique_suffix": true
+  }
+}
+

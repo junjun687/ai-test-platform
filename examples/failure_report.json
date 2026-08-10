@@ -1,0 +1,29 @@
+{
+  "report_id": "FR-RUN-20260609-0002",
+  "run_id": "RUN-20260609-0002",
+  "case_id": "TC-LOGIN-001",
+  "status": "ready_for_fix_suggestion",
+  "summary": "登录用例失败：点击登录后未跳转到首页，浏览器仍停留在登录页。证据显示登录按钮文案可能已从 登录 变为 立即登录。",
+  "classification": {
+    "run_id": "RUN-20260609-0002",
+    "case_id": "TC-LOGIN-001",
+    "primary_category": "locator_issue",
+    "confidence": 0.82,
+    "evidence_refs": [
+      "EV-RUN-20260609-0002-001",
+      "EV-RUN-20260609-0002-002"
+    ],
+    "rationale": "The failure message and screenshot evidence indicate the page button text changed from 登录 to 立即登录.",
+    "requires_human_review": true
+  },
+  "expected_actual_evidence_refs": [
+    "AS-LOGIN-001",
+    "AS-LOGIN-002"
+  ],
+  "evidence_refs": [
+    "EV-RUN-20260609-0002-001",
+    "EV-RUN-20260609-0002-002"
+  ],
+  "next_action": "generate_repair_suggestion"
+}
+

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/risk_policy_evaluation.schema.json",
+  "title": "Risk Policy Evaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evaluation_id", "resource_id", "resource_type", "decision", "risk_flags", "reasons", "required_approval_roles"],
+  "properties": {
+    "evaluation_id": {"type": "string"},
+    "resource_id": {"type": "string"},
+    "resource_type": {"type": "string"},
+    "decision": {"type": "string", "enum": ["allow", "require_approval", "block"]},
+    "risk_flags": {"type": "array", "items": {"type": "string"}},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "required_approval_roles": {"type": "array", "items": {"type": "string"}}
+  }
+}
+

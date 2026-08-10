@@ -1,0 +1,16 @@
+{
+  "case_id": "WORKBENCH-FLOW-HEALTH",
+  "case_version": 1,
+  "executor": "api_direct",
+  "env_id": "flow_recorder_local",
+  "delay_ms": 1200,
+  "adapter_payload": {
+    "api_request": {
+      "method": "GET",
+      "url": "http://127.0.0.1:5177/healthz",
+      "expected_status_code": 200,
+      "expected_json_contains": {"status": "ok"},
+      "timeout_seconds": 5
+    }
+  }
+}

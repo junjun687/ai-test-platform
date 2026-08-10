@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-test-platform/schemas/approval_request.schema.json",
+  "title": "Approval Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["approval_id", "trace_id", "requested_by", "resource_type", "resource_id", "action", "risk_evaluation_id", "required_role", "status", "created_at"],
+  "properties": {
+    "approval_id": {"type": "string"},
+    "trace_id": {"type": "string"},
+    "requested_by": {"type": "string"},
+    "resource_type": {"type": "string", "enum": ["test_case", "repair_suggestion", "dry_run_execute", "security_scan", "production_readonly", "executor_config_change"]},
+    "resource_id": {"type": "string"},
+    "action": {"type": "string"},
+    "risk_evaluation_id": {"type": "string"},
+    "required_role": {"type": "string"},
+    "status": {"type": "string", "enum": ["requested", "approved", "rejected", "expired", "cancelled"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"}
+  }
+}
+

@@ -1,0 +1,15 @@
+{
+  "case_id": "TC-LOGIN-001",
+  "version": 1,
+  "decision": "recommended",
+  "executor": "hercules",
+  "automation_level": "e2e",
+  "reasons": [
+    "核心冒烟链路，适合自动化回归。",
+    "步骤明确，测试数据和执行环境已绑定。",
+    "断言可通过 URL 和页面文本确定性校验。"
+  ],
+  "blockers": [],
+  "requires_review": false
+}
+

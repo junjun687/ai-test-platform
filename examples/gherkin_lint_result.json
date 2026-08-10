@@ -1,0 +1,12 @@
+{
+  "case_id": "TC-LOGIN-001",
+  "version": 1,
+  "passed": true,
+  "issues": [],
+  "summary": {
+    "blockers": 0,
+    "warnings": 0,
+    "infos": 0
+  }
+}
+
