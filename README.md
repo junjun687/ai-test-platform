@@ -1,8 +1,17 @@
 # AI Test Platform
 
+[![Release](https://img.shields.io/github/v/release/junjun687/ai-test-platform?display_name=tag)](https://github.com/junjun687/ai-test-platform/releases)
+[![License](https://img.shields.io/github/license/junjun687/ai-test-platform)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](backend/pyproject.toml)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111)](frontend/package.json)
+
+> **把 PRD 转成可执行测试：功能用例 → BDD → 多执行器 → 证据 → 修复 PR**
+
 面向 AI 驱动测试交付的全栈控制平台，将需求解析、功能用例、可执行规格、自动化执行、证据治理和代码修复串成一条可审计链路。
 
 平台提供 React 管理控制台、FastAPI 控制面、独立任务 Worker，以及 Hercules、Playwright Agent、Appium、API 和单元测试等执行适配器。默认配置使用安全的 contract stub，不会在未启用时调用浏览器、移动设备或外部 LLM。
+
+![AI Test Platform 控制台](docs/assets/ai-test-platform-console.jpg)
 
 ## 核心能力
 
@@ -213,3 +222,7 @@ scripts/        契约校验、真实环境启动和 smoke test 工具
 - [项目开发规范](docs/runbooks/PROJECT_DEVELOPMENT_STANDARD.zh-CN.md)
 
 平台协议的可执行定义位于 `schemas/`，配套样例位于 `examples/`。修改协议时应同步更新 Schema、示例、消费代码和契约测试。
+
+## 开源许可证
+
+本项目采用 [Apache License 2.0](LICENSE)。Copyright 2026 junjun687。
